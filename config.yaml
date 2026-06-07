@@ -1,0 +1,44 @@
+dataset_name: SensatUrban          # toronto3d 时默认启用偏移
+use_dataset_offset: false         # true/false/auto
+#utm_offset: [627285, 4841948, 0]
+
+#input_dir: /media/cv/49200a87-3e01-4acf-8952-5d96f292068e/datasets/SensatUrban/SensatUrban/ply/train
+#output_dir: /media/cv/49200a87-3e01-4acf-8952-5d96f292068e/datasets/SensatUrban/SensatUrban/train
+
+# 若使用合并模式可配置以下三项（任选 CLI 或这里）：
+pred_dir: /home/hqu/gjl/Pointcept/exp/toronto3d/psst-mixorder-ssmq-cat-ln-ssmgate-woD-silu-state64-rope3d-ws1024/result           # = --pred_dir
+cache_dir: /home/hqu/datasets/toronto3d/inverse          # = --cache_dir
+merge_output: /home/hqu/datasets/toronto3d/merged_scene.h5   # = --merge_output
+
+r: 4                     # 按比例将场景在 XY 上切成 r×r 网格（每块 (L/r)×(W/r)）
+block_overlap_ratio: 0.1  # 重叠比例 ∈ [0,1)，与块尺寸相关（推荐）
+min_block_points: 1000000   # 小块阈值，少于此阈值并入最近块
+
+
+ # 兼容旧字段：block_overlap: 2.0  # 若提供此项：<1 视作比例；≥1 视作米，会自动换成比例
+downsample_method: voxel  # 可选: voxel | random | fps
+voxel_size: 0.2           # 体素下采样（米），<=0 则不下采样
+#random_sample_ratio: 0.8
+#fps_num: 20000
+
+output_format: h5         # 可选：额外输出兼容性 H5（仅 coords + offset）
+
+export_block_ply: true            # false 不导出
+export_block_ply_mode: downsample  # downsampled | original
+export_block_ply_dir: /media/cv/49200a87-3e01-4acf-8952-5d96f292068e/datasets/SensatUrban/SensatUrban/split-ply
+
+# # 日志
+verbose: true
+log_level: INFO   # DEBUG | INFO | WARNING | ERROR
+
+
+
+#    pc = read_ply(pc_path)
+#    labels = pc['scalar_Label'].astype(np.uint8)
+#    xyz = np.vstack((pc['x'] - UTM_OFFSET[0], pc['y'] - UTM_OFFSET[1], pc['z'] - UTM_OFFSET[2])).T.astype(np.float32)
+#    color = np.vstack((pc['red'], pc['green'], pc['blue'])).T.astype(np.uint8)
+#    intensity = pc['scalar_Intensity'].astype(np.uint8).reshape(-1,1)
+#    #  Subsample to save space
+#    sub_xyz, sub_colors, sub_labels = DP.grid_sub_sampling(xyz, color, labels, grid_size)
+#    _, sub_intensity = DP.grid_sub_sampling(xyz, features=intensity, grid_size=grid_size)
+
